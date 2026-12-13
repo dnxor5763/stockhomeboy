@@ -51,17 +51,16 @@
 4. 저장소 **Settings → Pages → Branch: `gh-pages` / root → Save**
 5. **Settings → Actions → General → Workflow permissions → Read and write** 체크
 
-### 2. 인스타그램 API 토큰
-1. 인스타 앱 → 설정 → 계정 유형 → **프로페셔널 계정(크리에이터 또는 비즈니스)** 으로 전환
-2. https://developers.facebook.com → **앱 만들기** → 사용 사례에서 **"Instagram API (Instagram 로그인)"** 선택
-3. 권한: `instagram_business_basic`, `instagram_business_content_publish`
-4. 앱 대시보드 → Instagram → **API 설정** → 본인 인스타 계정 추가 → **토큰 생성**
-   - 이 토큰이 `IG_ACCESS_TOKEN` (장기 토큰, 60일)
-5. 사용자 ID 확인:
-   ```bash
-   curl "https://graph.instagram.com/v23.0/me?fields=user_id,username&access_token=<토큰>"
-   ```
-   → `user_id` 값이 `IG_USER_ID`
+### 2. 인스타그램 API 토큰 (Unified login 방식, 만료 없음)
+1. 인스타 앱 → 설정 → 계정 유형 → **프로페셔널 계정**으로 전환
+2. https://developers.facebook.com → 내 앱 → 앱 만들기 → 사용 사례 **Manage messaging & content on Instagram** (Content management 필터)
+3. 사용 사례 맞춤 설정 → **API setup with Unified login** → 비즈니스 포트폴리오 연결(무료)
+4. 앱 역할 → 사람 추가 → **Instagram Tester**에 본인 계정 추가 → instagram.com/accounts/manage_access 에서 초대 수락
+5. **1. Configure your app**: 구성 만들기 (Instagram 계정 선택, `instagram_content_publish` 포함)
+6. **2. Generate access tokens**: 계정 추가 → 토큰 생성 → `IG_ACCESS_TOKEN`
+7. https://developers.facebook.com/tools/debug/accesstoken/ 에 토큰 넣고 Debug →
+   Expires가 `Never`, Scopes에 `instagram_content_publish` 확인.
+   **Granular Scopes**의 `instagram_content_publish` 옆 숫자가 `IG_USER_ID`
 
 ### 3. 스레드 API 토큰
 1. 같은 Meta 앱에 사용 사례 **"Threads API 액세스"** 추가
@@ -132,7 +131,7 @@ python main.py --dry-run --format card --topic isa_basics
 - **제도 정보(ISA, 청년도약계좌 등)는 자주 바뀝니다.** 대본 작성 시 웹검색으로 최신 정보를 확인하도록 되어 있지만, 초기 몇 주는 dry-run 결과나 게시물을 직접 검토하는 것을 권장합니다.
 - **비용(추정)**: Claude API 게시물당 대략 100~300원 수준(웹검색 포함), 하루 2회면 월 1만~2만 원 내외. GitHub Actions·Pages는 public 저장소면 무료.
 - 인스타 API 게시 한도: 24시간 내 계정당 수십 건 → 하루 2회는 여유.
-- 토큰은 60일 만료 → `refresh-tokens` 워크플로가 매주 자동 갱신 (`GH_PAT` 필요). 실패 시 2·3번 단계로 재발급.
+- 인스타 토큰(Unified login)은 만료가 없음. 스레드 토큰은 60일 만료 → `refresh-tokens` 워크플로가 매주 자동 갱신 (`GH_PAT` 필요).
 
 ## 문제 해결
 | 증상 | 원인/해결 |

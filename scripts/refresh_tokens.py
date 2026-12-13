@@ -8,7 +8,10 @@ import sys
 import requests
 
 JOBS = [
-    ("IG_ACCESS_TOKEN", "https://graph.instagram.com/refresh_access_token", "ig_refresh_token"),
+    # Unified login 시스템 사용자 토큰은 만료가 없어서 갱신 불필요.
+    # 예전 Instagram 로그인 방식(60일 토큰)을 쓰면 IG_TOKEN_KIND=instagram_login 으로 설정.
+    *([("IG_ACCESS_TOKEN", "https://graph.instagram.com/refresh_access_token", "ig_refresh_token")]
+      if os.getenv("IG_TOKEN_KIND") == "instagram_login" else []),
     ("THREADS_ACCESS_TOKEN", "https://graph.threads.net/refresh_access_token", "th_refresh_token"),
 ]
 

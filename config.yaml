@@ -69,7 +69,9 @@ platforms:
   threads: true
 
 api:
-  instagram_base: "https://graph.instagram.com/v23.0"
+  # Unified login(시스템 사용자 토큰, 만료 없음) → graph.facebook.com
+  # 예전 "Instagram 로그인" 방식 토큰이면 https://graph.instagram.com/v27.0 으로 변경
+  instagram_base: "https://graph.facebook.com/v27.0"
   threads_base: "https://graph.threads.net/v1.0"
 
 hashtags_base: ["재테크", "주식", "미국주식", "반도체"]
