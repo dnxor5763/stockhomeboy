@@ -1,0 +1,23 @@
+name: refresh-tokens
+
+# 인스타·스레드 장기 토큰은 60일 만료 → 매주 갱신해서 GitHub Secrets에 다시 저장
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # 매주 월요일
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Refresh
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}           # Secrets 쓰기 권한 있는 PAT
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python scripts/refresh_tokens.py

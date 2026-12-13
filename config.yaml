@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────
+#  재테크 인스타/쓰레드 자동화 설정
+# ─────────────────────────────────────────────────────────────
+
+brand:
+  name: "오늘의 반도체 재테크"        # 카드 상단에 표시
+  handle: "@your_handle"            # ← 본인 인스타 아이디로 변경
+  cta: "팔로우하고 매일 아침 시황 받아보기"
+  disclaimer: "본 콘텐츠는 정보 제공 목적이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다."
+
+# 포맷 랜덤 비율 (합 = 1)
+format_weights:
+  reel: 0.5
+  card: 0.5
+
+# 카드뉴스를 어떻게 올릴지
+#   carousel : 인스타 캐러셀(이미지 여러 장). ※ API로는 캐러셀에 음악을 붙일 수 없음
+#   reel     : 카드뉴스를 슬라이드쇼 영상(음악 포함)으로 만들어 릴스로 업로드
+card_upload_mode: carousel
+
+# 같은 주제를 다시 쓰기까지 최소 일수
+topic_cooldown_days: 4
+
+# 이 시간대(KST)면 해당 카테고리 가중치를 올림
+time_slots:
+  morning:   { hours: [5, 11],  boost: { market: 3.0 } }   # 미장 마감 직후 → 시황
+  evening:   { hours: [17, 23], boost: { money: 2.0 } }    # 퇴근 후 → 절세/적금
+
+writer:
+  model: claude-opus-5-5
+  effort: medium
+  web_search: true          # 최신 뉴스/제도 확인용 (Claude 웹검색 도구)
+  max_web_searches: 5
+
+reel:
+  width: 1080
+  height: 1920
+  min_slide_sec: 3.0
+  max_slide_sec: 7.0
+  transition_sec: 0.4
+  tts: true                 # 한국어 내레이션 (edge-tts). 실패하면 음악만으로 진행
+  tts_voice: ko-KR-SunHiNeural
+  music_volume: 0.22        # 내레이션 있을 때 배경음 크기
+  music_volume_no_tts: 0.6
+
+card:
+  width: 1080
+  height: 1350
+
+# 상승=빨강, 하락=파랑 (한국식)
+colors:
+  up: "#FF4D5A"
+  down: "#3D8BFF"
+  neutral: "#F5B83D"
+  bg_top: "#0E1424"
+  bg_bottom: "#05070D"
+  text: "#FFFFFF"
+  sub: "#A9B4C8"
+
+# 미디어 공개 URL 호스팅 (인스타/쓰레드 API는 공개 URL만 받음)
+#   github_pages : 이 저장소의 gh-pages 브랜치에 올림 (무료, 저장소 public 필요)
+#   s3           : S3 / Cloudflare R2 등 S3 호환 버킷
+hosting:
+  provider: github_pages
+  keep_days: 14             # 이 기간 지난 미디어는 자동 삭제
+
+platforms:
+  instagram: true
+  threads: true
+
+api:
+  instagram_base: "https://graph.instagram.com/v23.0"
+  threads_base: "https://graph.threads.net/v1.0"
+
+hashtags_base: ["재테크", "주식", "미국주식", "반도체"]
