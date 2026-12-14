@@ -6,5 +6,13 @@
   "kind": "carousel",
   "hook": "SOXL 3배 레버리지\n진짜 3배일까?",
   "instagram_error": "https://graph.facebook.com/v27.0//media → 400 {'error': {'message': \"Unsupported post request. Object with ID 'media' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'AVZ8bArWd_Pm1hHf8xwUSvk'}}"
+ },
+ {
+  "at": "2026-12-14T18:46:39.086903+09:00",
+  "topic": "age_plan",
+  "format": "reel",
+  "kind": "reel",
+  "hook": "SOXL 3배 레버리지\n진짜 3배일까?",
+  "instagram_error": "https://graph.facebook.com/v27.0//media → 400 {'error': {'message': \"Unsupported post request. Object with ID 'media' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type': 'GraphMethodException', 'code': 100, 'error_subcode': 33, 'fbtrace_id': 'A_y4TAkcga8Z6b4x-iOOwtw'}}"
  }
 ]
