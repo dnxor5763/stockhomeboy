@@ -20,6 +20,13 @@ class PublishError(RuntimeError):
     pass
 
 
+def _env(*names: str) -> list[str]:
+    missing = [n for n in names if not os.getenv(n, "").strip()]
+    if missing:
+        raise PublishError(f"GitHub Secrets에 값이 없음: {', '.join(missing)}")
+    return [os.environ[n].strip() for n in names]
+
+
 def _call(method: str, url: str, **params) -> dict:
     for attempt in range(4):
         r = requests.request(method, url, params=params, timeout=60)
@@ -48,7 +55,7 @@ def _wait(base: str, cid: str, token: str, field: str, ok: str, bad: set[str], t
 
 # ── Instagram ──────────────────────────────────────────────────
 def instagram(kind: str, urls: list[str], caption: str, base: str) -> str:
-    uid, tok = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+    uid, tok = _env("IG_USER_ID", "IG_ACCESS_TOKEN")
     ep = f"{base}/{uid}/media"
     wait = lambda c: _wait(base, c, tok, "status_code", "FINISHED", {"ERROR", "EXPIRED"})  # noqa: E731
 
@@ -77,7 +84,7 @@ def instagram(kind: str, urls: list[str], caption: str, base: str) -> str:
 
 # ── Threads ────────────────────────────────────────────────────
 def threads(kind: str, urls: list[str], text: str, base: str) -> str:
-    uid, tok = os.environ["THREADS_USER_ID"], os.environ["THREADS_ACCESS_TOKEN"]
+    uid, tok = _env("THREADS_USER_ID", "THREADS_ACCESS_TOKEN")
     ep = f"{base}/{uid}/threads"
     text = text[:500]
     wait = lambda c: _wait(base, c, tok, "status", "FINISHED", {"ERROR", "EXPIRED"})  # noqa: E731
