@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import random
 import sys
 import time
@@ -60,6 +61,8 @@ def main() -> int:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    if not os.getenv("IG_USER_ID", "").strip() and cfg.get("instagram_user_id"):
+        os.environ["IG_USER_ID"] = str(cfg["instagram_user_id"])
 
     if args.jitter_min > 0:
         wait = random.randint(0, args.jitter_min * 60)

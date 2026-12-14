@@ -64,6 +64,8 @@ hosting:
   provider: github_pages
   keep_days: 14             # 이 기간 지난 미디어는 자동 삭제
 
+instagram_user_id: "17841428764966081"   # 비밀 아님. Secrets의 IG_USER_ID가 있으면 그게 우선
+
 platforms:
   instagram: true
   threads: false            # 인스타 테스트 성공 후 true로
