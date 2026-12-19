@@ -110,5 +110,13 @@
   "kind": "carousel",
   "hook": "SOXL 3배 레버리지\n진짜 3배일까?",
   "instagram_error": "GitHub Secrets에 값이 없음: IG_ACCESS_TOKEN"
+ },
+ {
+  "at": "2026-12-20T07:18:49.435300+09:00",
+  "topic": "soxx_core",
+  "format": "card",
+  "kind": "carousel",
+  "hook": "SOXL 3배 레버리지\n진짜 3배일까?",
+  "instagram_error": "GitHub Secrets에 값이 없음: IG_ACCESS_TOKEN"
  }
 ]
